@@ -117,6 +117,40 @@
 			.carousel-dot.active {
 				background: #555;
 			}
+					/* Wrapped figures: text flows around the image */
+		.image.wrap-left,
+		.image.wrap-right {
+			float: left;
+			width: 42% !important;          /* beats the width:auto override above */
+			max-width: 320px;
+			margin: 0.4em 1.5em 1em 0 !important;
+		}
+		.image.wrap-right {
+			float: right;
+			margin: 0.4em 0 1em 1.5em !important;
+		}
+		.image.wrap-left img,
+		.image.wrap-right img {
+			max-width: 100% !important;
+			width: 100% !important;
+			margin: 0;
+		}
+		/* Stack normally on phones so the text doesn't get squeezed */
+		@media screen and (max-width: 736px) {
+			.image.wrap-left,
+			.image.wrap-right {
+				float: none;
+				width: auto !important;
+				max-width: 100%;
+				margin: 1.5em auto !important;
+			}
+		}
+		/* Stop a float from spilling into the next section */
+		#main article::after {
+			content: "";
+			display: block;
+			clear: both;
+		}
 		</style>
 	</head>
 	<body class="is-preload">
@@ -158,7 +192,7 @@
 						<!-- Intro -->
 							<article id="intro">
 								<h2 class="major">Intro</h2>
-								<span class="image main"><img src="images/headshot_26.jpg" alt="" /></span>
+								<span class="image main wrap-left"><img src="images/headshot_26.jpg" alt="" /></span>
 								<p>Hi, This is Nabanita Das (pronounced as: Naw-bo-nee-tha Dha-sh). I am a 5th year graduate student at Georgia State University. I did my Bachelors' and Masters' degree in physics from Presidency University, Kolkata in India. Currently, I work under the advisement of <a href="https://www.astro.gsu.edu/~bentz/">Prof. Misty Bentz</a>. My current research is mass measurements of supermassive black holes in nearby active galaxies.</p>
 								<p>Apart from astronomy, I spend a lot of my time in cooking and photography. I love to explore new cuisines and try to come up with fusion and quick recipes (read, make a mess in my kitchen). I am a huge summer person and love to take walks when it's bright outside. Below is a photo of Atlanta on a beautiful summer afternoon.</p>
 								<span class="image main"><img src="images/midtown.jpg" alt="" /></span>
@@ -189,7 +223,7 @@
 								<p> My second project is an extension of the first work where I investigate if parameterization of the line-of-sight velocity dispersions add any bias to the dynamical black hole mass. We found that the counter-rotating disk in the nucleus of MCG--06-30-15 causes double-peaked velocities. Such complicated kinematics may add a bias to the mass measurement. I am currently constructing dynamical models to quantify this bias. </p>
 								<p> For my next project, I worked on dynamical modeling in another nearby AGN, NGC 3227. Though the black hole in NGC 3227 had an earlier stellar dynamical mass, we reevaluated that with higher signal-to-noise ratio data and a more accurate distance. My work provides a tighter constraint on the black hole mass, and is in agreement with the previous stellar dynamical result. </p>
 									<!-- Figure placeholder for NGC 3227 result -->
-									<figure class="image main">
+									<figure class="image main wrap-right">
 										<img src="images/n3227.png" alt="BH mass for NGC 3227" />
 										<figcaption>Dynamical black hole mass of NGC 3227</figcaption>
 									</figure>
